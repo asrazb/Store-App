@@ -2,6 +2,8 @@ import React from 'react'
 import { useProducts } from "../context/ProductContext"
 
 import Styles from "./ProductsPage.module.css";
+import Card from '../components/Card';
+import Loader from '../components/Loader';
 
 function ProductsPage() {
 
@@ -10,11 +12,9 @@ function ProductsPage() {
   return (
     <div className={Styles.container}>
       <div className={Styles.products}>
-        {!products.length && <p>Loading...</p>}
+        {!products.length && <Loader /> }
         {products.map((product) =>
-          <li key={product.id}>
-            <p>{product.title}</p>
-          </li>
+          <Card key={product.id} data={product} />
         )}
       </div>
       <div>Sidebar</div>
