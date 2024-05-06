@@ -1,25 +1,57 @@
-import React from 'react'
+import { useEffect, useState } from 'react'
 import { useProducts } from "../context/ProductContext"
-
 import Styles from "./ProductsPage.module.css";
 import Card from '../components/Card';
 import Loader from '../components/Loader';
+import { createQueryObject, filteredProducts, getInitialQuery, searchProducts } from '../helpers/helper';
+import { useSearchParams } from 'react-router-dom';
+import SearchBox from '../components/SearchBox';
+import Sidebar from '../components/Sidebar';
 
 function ProductsPage() {
-
+  // Complete data
   const products = useProducts();
+  // data that we change
+  const [displayed, setDisplayed] = useState([]);
+
+  const [search, setSearch] = useState("");
+  const [query, setQuery] = useState({});
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    setDisplayed(products);
+    setQuery(getInitialQuery(searchParams));
+
+  }, [products])
+
+  useEffect(() => {
+    setSearchParams(query);
+    // To have the search query value in input search
+    setSearch(query.search || "");
+
+    let finalProducts = searchProducts(products, query.search);
+    finalProducts = filteredProducts(finalProducts, query.category);
+
+    setDisplayed(finalProducts);
+  }, [query])
 
   return (
-    <div className={Styles.container}>
-      <div className={Styles.products}>
-        {!products.length && <Loader /> }
-        {products.map((product) =>
-          <Card key={product.id} data={product} />
-        )}
-      </div>
-      <div>Sidebar</div>
+    <>
+      <SearchBox search={search} setSearch={setSearch} setQuery={setQuery} />
+      <div className={Styles.container}>
 
-    </div>
+        {/* Products */}
+        <div className={Styles.products}>
+          {!displayed.length && <Loader />}
+          {displayed.map((product) =>
+            <Card key={product.id} data={product} />
+          )}
+        </div>
+
+        <Sidebar query={query} setQuery={setQuery} />
+      </div>
+    </>
   )
 }
 
