@@ -47,4 +47,28 @@ const getInitialQuery = (searchParams) => {
     return query;
 }
 
-export { shortenText, searchProducts, filteredProducts, createQueryObject, getInitialQuery };
+//calculate total price and number of products that user wants to buy
+const sumProducts = (products) => {
+
+    //number of products
+    //counter = accumelator
+    //product = currntItem
+    //initial value of acc = 0
+    const itemsCounter = products.reduce((counter, product) => counter + product.quantity, 0);
+
+    //total price of products
+    const total = products.reduce((counter, product) => counter + product.price * product.quantity, 0).toFixed(2);
+
+    return { itemsCounter, total };
+}
+
+//quantity of the product we want
+const productQuantity = (state, id) => {
+    const index = state.selectedItems.findIndex(item => item.id === id);
+
+    if (index === -1)
+        return 0;
+    return state.selectedItems[index].quantity;
+}
+
+export { shortenText, searchProducts, filteredProducts, createQueryObject, getInitialQuery, sumProducts, productQuantity };

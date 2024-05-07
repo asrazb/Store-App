@@ -3,7 +3,7 @@ import { useProducts } from "../context/ProductContext"
 import Styles from "./ProductsPage.module.css";
 import Card from '../components/Card';
 import Loader from '../components/Loader';
-import { createQueryObject, filteredProducts, getInitialQuery, searchProducts } from '../helpers/helper';
+import { filteredProducts, getInitialQuery, searchProducts } from '../helpers/helper';
 import { useSearchParams } from 'react-router-dom';
 import SearchBox from '../components/SearchBox';
 import Sidebar from '../components/Sidebar';
