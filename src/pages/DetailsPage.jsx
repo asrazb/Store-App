@@ -12,7 +12,6 @@ function DetailsPage() {
 
   //convert to int (+id)
   const productsDetails = useProductDetails(+id);
-  console.log(productsDetails)
 
   if (!productsDetails) return <Loader />
 
